@@ -17,6 +17,11 @@ trait CreatesApplication
 
         $app->make(Kernel::class)->bootstrap();
 
+        $connection = $app['config']->get('database.default');
+        $database = $app['db']->connection()->getDatabaseName();
+        if ($app->environment() !== 'testing' || $connection !== 'mysql' || $database !== 'bihelia_test') {
+            throw new \RuntimeException('Tests interdits hors de la base MySQL bihelia_test.');
+        }
         return $app;
     }
 }
