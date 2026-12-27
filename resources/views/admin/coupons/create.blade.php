@@ -18,7 +18,7 @@
       <select name="discount_type" class="w-full border rounded p-2" required>
         <option value="">-- Choisir --</option>
         <option value="percent" {{ old('discount_type')=='percent'?'selected':'' }}>Pourcentage (%)</option>
-        <option value="fixed" {{ old('discount_type')=='fixed'?'selected':'' }}>Montant fixe (TND)</option>
+        <option value="amount" {{ old('discount_type')=='amount'?'selected':'' }}>Montant fixe (TND)</option>
       </select>
       @error('discount_type') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
     </div>

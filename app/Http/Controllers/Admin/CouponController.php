@@ -36,8 +36,10 @@ class CouponController extends Controller
     {
         $data = $request->validate([
             'code' => 'required|string|max:50|unique:coupons,code',
-            'discount_type' => 'required|in:percent,fixed',
-            'discount_value' => 'required|numeric|min:0.01',
+            'discount_type' => 'required|in:percent,amount',
+            'discount_value' => ['required','numeric','min:0.01','max:999999.99', function ($attribute, $value, $fail) use ($request) {
+                if ($request->input('discount_type') === 'percent' && $value > 100) $fail('Remise maximale : 100 %.');
+            }],
             'starts_at' => 'nullable|date',
             'ends_at' => 'nullable|date|after_or_equal:starts_at',
             'usage_limit' => 'nullable|integer|min:1',
@@ -68,8 +70,10 @@ class CouponController extends Controller
     {
         $data = $request->validate([
             'code' => 'required|string|max:50|unique:coupons,code,' . $coupon->id,
-            'discount_type' => 'required|in:percent,fixed',
-            'discount_value' => 'required|numeric|min:0.01',
+            'discount_type' => 'required|in:percent,amount',
+            'discount_value' => ['required','numeric','min:0.01','max:999999.99', function ($attribute, $value, $fail) use ($request) {
+                if ($request->input('discount_type') === 'percent' && $value > 100) $fail('Remise maximale : 100 %.');
+            }],
             'starts_at' => 'nullable|date',
             'ends_at' => 'nullable|date|after_or_equal:starts_at',
             'usage_limit' => 'nullable|integer|min:1',
