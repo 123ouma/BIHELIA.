@@ -1,0 +1,10 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_dangerous_questions_and_sql_rejected (test_ai.SafetyTests.test_dangerous_questions_and_sql_rejected) ... ok
+test_fixture_exactness_with_stub_not_llm (test_ai.SafetyTests.test_fixture_exactness_with_stub_not_llm) ... ok
+test_predict_endpoint_and_auth (test_ai.SafetyTests.test_predict_endpoint_and_auth) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.093s
+
+OK
