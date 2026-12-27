@@ -1,0 +1,91 @@
+{
+  "dataset": "synthetic; not real BIHELIA sales",
+  "seed": 42,
+  "n": 5000,
+  "counts": {
+    "0": 2938,
+    "1": 2062
+  },
+  "train": 4000,
+  "validation": 1000,
+  "fit": 3000,
+  "test": 1000,
+  "selected": "random_forest",
+  "threshold": 0.5,
+  "validation_metrics": {
+    "random_forest": {
+      "accuracy": 0.93,
+      "precision": 0.9296482412060302,
+      "recall": 0.8980582524271845,
+      "f1": 0.9135802469135802,
+      "confusion_matrix": [
+        [
+          560,
+          28
+        ],
+        [
+          42,
+          370
+        ]
+      ],
+      "false_positive": 28,
+      "false_negative": 42
+    },
+    "logistic_regression": {
+      "accuracy": 0.907,
+      "precision": 0.905852417302799,
+      "recall": 0.8640776699029126,
+      "f1": 0.884472049689441,
+      "confusion_matrix": [
+        [
+          551,
+          37
+        ],
+        [
+          56,
+          356
+        ]
+      ],
+      "false_positive": 37,
+      "false_negative": 56
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.934,
+    "precision": 0.9199029126213593,
+    "recall": 0.9199029126213593,
+    "f1": 0.9199029126213593,
+    "confusion_matrix": [
+      [
+        555,
+        33
+      ],
+      [
+        33,
+        379
+      ]
+    ],
+    "false_positive": 33,
+    "false_negative": 33
+  },
+  "baseline_rule": "stock < 20",
+  "baseline_metrics": {
+    "accuracy": 0.737,
+    "precision": 0.8433179723502304,
+    "recall": 0.4441747572815534,
+    "f1": 0.5818759936406995,
+    "confusion_matrix": [
+      [
+        554,
+        34
+      ],
+      [
+        229,
+        183
+      ]
+    ],
+    "false_positive": 34,
+    "false_negative": 229
+  },
+  "sklearn_version": "1.8.0"
+}
