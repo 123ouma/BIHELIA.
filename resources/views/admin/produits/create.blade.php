@@ -171,8 +171,8 @@
     <div id="tab-seo" class="tab-panel hidden">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
-          <label class="block text-sm font-medium">Stock initial (optionnel)</label>
-          <input type="number" name="stock" value="{{ old('stock') }}"
+          <label class="block text-sm font-medium">Stock initial</label>
+          <input type="number" name="stock" min="0" required value="{{ old('stock', 0) }}"
                  class="mt-1 w-full rounded-xl border px-4 py-2.5">
           @error('stock') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
         </div>
