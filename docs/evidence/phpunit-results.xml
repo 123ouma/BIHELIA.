@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="" tests="40" assertions="152" errors="0" warnings="0" failures="0" skipped="0" time="11.403633">
+    <testsuite name="Unit" tests="1" assertions="1" errors="0" warnings="0" failures="0" skipped="0" time="0.042838">
+      <testsuite name="Tests\Unit\ExampleTest" file="D:\bihelia\BIHELIA-eval2\tests\Unit\ExampleTest.php" tests="1" assertions="1" errors="0" warnings="0" failures="0" skipped="0" time="0.042838">
+        <testcase name="test_that_true_is_true" class="Tests\Unit\ExampleTest" classname="Tests.Unit.ExampleTest" file="D:\bihelia\BIHELIA-eval2\tests\Unit\ExampleTest.php" line="14" assertions="1" time="0.042838"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="39" assertions="151" errors="0" warnings="0" failures="0" skipped="0" time="11.360795">
+      <testsuite name="Tests\Feature\Auth\AuthenticationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\AuthenticationTest.php" tests="3" assertions="5" errors="0" warnings="0" failures="0" skipped="0" time="4.517588">
+        <testcase name="test_login_screen_can_be_rendered" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\AuthenticationTest.php" line="14" assertions="1" time="3.883385"/>
+        <testcase name="test_users_can_authenticate_using_the_login_screen" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\AuthenticationTest.php" line="21" assertions="3" time="0.373541"/>
+        <testcase name="test_users_can_not_authenticate_with_invalid_password" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\AuthenticationTest.php" line="34" assertions="1" time="0.260662"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\EmailVerificationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\EmailVerificationTest.php" tests="3" assertions="6" errors="0" warnings="0" failures="0" skipped="0" time="0.287208">
+        <testcase name="test_email_verification_screen_can_be_rendered" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\EmailVerificationTest.php" line="17" assertions="1" time="0.063595"/>
+        <testcase name="test_email_can_be_verified" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\EmailVerificationTest.php" line="28" assertions="4" time="0.087709"/>
+        <testcase name="test_email_is_not_verified_with_invalid_hash" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\EmailVerificationTest.php" line="49" assertions="1" time="0.135903"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\PasswordConfirmationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordConfirmationTest.php" tests="3" assertions="4" errors="0" warnings="0" failures="0" skipped="0" time="0.599990">
+        <testcase name="test_confirm_password_screen_can_be_rendered" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordConfirmationTest.php" line="13" assertions="1" time="0.069932"/>
+        <testcase name="test_password_can_be_confirmed" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordConfirmationTest.php" line="22" assertions="2" time="0.244533"/>
+        <testcase name="test_password_is_not_confirmed_with_invalid_password" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordConfirmationTest.php" line="34" assertions="1" time="0.285525"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\PasswordResetTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordResetTest.php" tests="4" assertions="6" errors="0" warnings="0" failures="0" skipped="0" time="0.713830">
+        <testcase name="test_reset_password_link_screen_can_be_rendered" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordResetTest.php" line="15" assertions="1" time="0.056411"/>
+        <testcase name="test_reset_password_link_can_be_requested" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordResetTest.php" line="22" assertions="1" time="0.347523"/>
+        <testcase name="test_reset_password_screen_can_be_rendered" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordResetTest.php" line="33" assertions="2" time="0.148207"/>
+        <testcase name="test_password_can_be_reset_with_valid_token" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordResetTest.php" line="50" assertions="2" time="0.161689"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\PasswordUpdateTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordUpdateTest.php" tests="2" assertions="8" errors="0" warnings="0" failures="0" skipped="0" time="0.508554">
+        <testcase name="test_password_can_be_updated" class="Tests\Feature\Auth\PasswordUpdateTest" classname="Tests.Feature.Auth.PasswordUpdateTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordUpdateTest.php" line="14" assertions="4" time="0.284570"/>
+        <testcase name="test_correct_password_must_be_provided_to_update_password" class="Tests\Feature\Auth\PasswordUpdateTest" classname="Tests.Feature.Auth.PasswordUpdateTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\PasswordUpdateTest.php" line="34" assertions="4" time="0.223984"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\RegistrationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\RegistrationTest.php" tests="2" assertions="4" errors="0" warnings="0" failures="0" skipped="0" time="0.777985">
+        <testcase name="test_registration_screen_can_be_rendered" class="Tests\Feature\Auth\RegistrationTest" classname="Tests.Feature.Auth.RegistrationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\RegistrationTest.php" line="13" assertions="1" time="0.137590"/>
+        <testcase name="test_new_users_can_register" class="Tests\Feature\Auth\RegistrationTest" classname="Tests.Feature.Auth.RegistrationTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Auth\RegistrationTest.php" line="20" assertions="3" time="0.640395"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Evaluation2\Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" tests="9" assertions="62" errors="0" warnings="0" failures="0" skipped="0" time="2.464687">
+        <testcase name="test_T01_BIH_5_registration" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="9" assertions="4" time="0.216552"/>
+        <testcase name="test_T02_BIH_5_duplicate_email" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="19" assertions="4" time="0.109998"/>
+        <testcase name="test_T03_BIH_6_login_role_and_logout" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="30" assertions="16" time="0.458607"/>
+        <testcase name="test_T04_BIH_6_invalid_password" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="45" assertions="4" time="0.280477"/>
+        <testcase name="test_T05_BIH_7_profile_update_and_invalid_email" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="53" assertions="9" time="0.173058"/>
+        <testcase name="test_T06_BIH_8_available_catalogue_and_pagination" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="64" assertions="4" time="0.511931"/>
+        <testcase name="test_T07_BIH_9_product_details_and_missing" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="76" assertions="3" time="0.115383"/>
+        <testcase name="test_T08_BIH_10_search_and_category" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="83" assertions="8" time="0.451426"/>
+        <testcase name="test_T14_BIH_14_negative_price_and_crud" class="Tests\Feature\Evaluation2\Sprint1Test" classname="Tests.Feature.Evaluation2.Sprint1Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint1Test.php" line="94" assertions="10" time="0.147255"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Evaluation2\Sprint2Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint2Test.php" tests="7" assertions="34" errors="0" warnings="0" failures="0" skipped="0" time="0.812371">
+        <testcase name="test_T09_BIH_11_cart_two_units" class="Tests\Feature\Evaluation2\Sprint2Test" classname="Tests.Feature.Evaluation2.Sprint2Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint2Test.php" line="22" assertions="4" time="0.145547"/>
+        <testcase name="test_T10_BIH_11_zero_quantity_and_stock_limit" class="Tests\Feature\Evaluation2\Sprint2Test" classname="Tests.Feature.Evaluation2.Sprint2Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint2Test.php" line="30" assertions="4" time="0.067525"/>
+        <testcase name="test_T11_BIH_12_coupon_valid" class="Tests\Feature\Evaluation2\Sprint2Test" classname="Tests.Feature.Evaluation2.Sprint2Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint2Test.php" line="40" assertions="3" time="0.119874"/>
+        <testcase name="test_T12_BIH_12_expired_coupon" class="Tests\Feature\Evaluation2\Sprint2Test" classname="Tests.Feature.Evaluation2.Sprint2Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint2Test.php" line="49" assertions="3" time="0.115694"/>
+        <testcase name="test_T13_BIH_13_order_transaction" class="Tests\Feature\Evaluation2\Sprint2Test" classname="Tests.Feature.Evaluation2.Sprint2Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint2Test.php" line="57" assertions="10" time="0.152308"/>
+        <testcase name="test_T15_BIH_15_status_and_permissions" class="Tests\Feature\Evaluation2\Sprint2Test" classname="Tests.Feature.Evaluation2.Sprint2Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint2Test.php" line="74" assertions="5" time="0.085056"/>
+        <testcase name="test_T16_BIH_16_duplicate_coupon_and_promotion" class="Tests\Feature\Evaluation2\Sprint2Test" classname="Tests.Feature.Evaluation2.Sprint2Test" file="D:\bihelia\BIHELIA-eval2\tests\Feature\Evaluation2\Sprint2Test.php" line="84" assertions="5" time="0.126368"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\ExampleTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\ExampleTest.php" tests="1" assertions="1" errors="0" warnings="0" failures="0" skipped="0" time="0.121089">
+        <testcase name="test_the_application_returns_a_successful_response" class="Tests\Feature\ExampleTest" classname="Tests.Feature.ExampleTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\ExampleTest.php" line="16" assertions="1" time="0.121089"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\ProfileTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\ProfileTest.php" tests="5" assertions="21" errors="0" warnings="0" failures="0" skipped="0" time="0.557493">
+        <testcase name="test_profile_page_is_displayed" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\ProfileTest.php" line="13" assertions="1" time="0.073305"/>
+        <testcase name="test_profile_information_can_be_updated" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\ProfileTest.php" line="24" assertions="6" time="0.076716"/>
+        <testcase name="test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\ProfileTest.php" line="46" assertions="4" time="0.073910"/>
+        <testcase name="test_user_can_delete_their_account" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\ProfileTest.php" line="64" assertions="5" time="0.167126"/>
+        <testcase name="test_correct_password_must_be_provided_to_delete_account" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" file="D:\bihelia\BIHELIA-eval2\tests\Feature\ProfileTest.php" line="82" assertions="5" time="0.166436"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>
