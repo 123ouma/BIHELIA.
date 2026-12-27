@@ -46,7 +46,7 @@
             </td>
 
             <td class="p-3 text-gray-700">
-              @if($produit->promo_price && $produit->promo_price < $produit->prix)
+              @if($produit->promo_price !== null)
                 <span class="line-through text-gray-400 mr-2">
                   {{ number_format($produit->prix, 2, ',', ' ') }} TND
                 </span>

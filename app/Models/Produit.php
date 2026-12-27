@@ -3,10 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
-use Carbon\Carbon;
 use App\Models\Promotion;
-use App\Models\Coupon;
 
 class Produit extends Model
 {
@@ -25,6 +22,7 @@ class Produit extends Model
         'is_promo'     => 'boolean',
         'prix'         => 'decimal:2',
         'prix_promo'   => 'decimal:2',
+        'stock'        => 'integer',
     ];
 
     /* ==================== 🔗 RELATIONS ==================== */
@@ -68,7 +66,7 @@ class Produit extends Model
         $file = $this->primary_image;
         return $file
             ? asset('storage/produits/' . $file)
-            : asset('images/produits/placeholder.png');
+            : asset('images/logo2.png');
     }
 
     /* ====================== 🔥 PROMOTION SYSTEM ======================= */
@@ -76,44 +74,11 @@ class Produit extends Model
     /** Retourne la promotion active la plus avantageuse */
     public function getActivePromoAttribute(): ?Promotion
     {
-        $candidates = collect();
-        $today = now()->toDateString(); // 🔥 on compare par JOUR et non par heure
-
-        // 🔹 Promotions liées au PRODUIT
-        $productPromos = $this->promotions()
-            ->where('active', true)
-            ->where(function ($q) use ($today) {
-                $q->whereNull('starts_at')
-                  ->orWhereDate('starts_at', '<=', $today);
-            })
-            ->where(function ($q) use ($today) {
-                $q->whereNull('ends_at')
-                  ->orWhereDate('ends_at', '>=', $today);
-            })
-            ->get();
-
-        $candidates = $candidates->merge($productPromos);
-
-        // 🔹 Promotions liées à la CATÉGORIE
+        $candidates = $this->promotions()->running()->get();
         if ($this->category) {
-            $categoryPromos = $this->category->promotions()
-                ->where('active', true)
-                ->where(function ($q) use ($today) {
-                    $q->whereNull('starts_at')
-                      ->orWhereDate('starts_at', '<=', $today);
-                })
-                ->where(function ($q) use ($today) {
-                    $q->whereNull('ends_at')
-                      ->orWhereDate('ends_at', '>=', $today);
-                })
-                ->get();
-
-            $candidates = $candidates->merge($categoryPromos);
+            $candidates = $candidates->merge($this->category->promotions()->running()->get());
         }
-
-        // 🔹 Promotions GLOBALES (running)
-        $globalPromos = Promotion::running()->where('scope', 'global')->get();
-        $candidates = $candidates->merge($globalPromos);
+        $candidates = $candidates->merge(Promotion::running()->where('scope', 'global')->get());
 
         if ($candidates->isEmpty()) return null;
 
@@ -143,11 +108,17 @@ class Produit extends Model
         }
 
         // Promotion manuelle (champ prix_promo)
-        if ($this->is_promo && $this->prix_promo) {
-            return (float) $this->prix_promo;
+        if ($this->is_promo && $this->prix_promo !== null) {
+            return min((float) $this->prix, max(0, (float) $this->prix_promo));
         }
 
         return (float) $this->prix;
+    }
+
+    public function getPromoPriceAttribute(): ?float
+    {
+        $final = $this->final_price;
+        return $final < (float) $this->prix ? $final : null;
     }
 
     /** Badge d’affichage (-5%, -3 TND) */
@@ -163,32 +134,4 @@ class Produit extends Model
             : "-{$value} TND";
     }
 
-    /* ====================== COUPON SYSTEM ====================== */
-
-    public function appliquerCoupon(Request $request)
-    {
-        $code = trim($request->input('code'));
-        $coupon = Coupon::where('code', $code)->first();
-
-        if (!$coupon) return back()->with('error_coupon', 'Code promo invalide.');
-        if (!$coupon->active) return back()->with('error_coupon', 'Coupon inactif.');
-
-        $now = Carbon::now();
-        if ($coupon->starts_at && $now->lt($coupon->starts_at))
-            return back()->with('error_coupon', 'Coupon pas encore valide.');
-
-        if ($coupon->ends_at && $now->gt($coupon->ends_at))
-            return back()->with('error_coupon', 'Coupon expiré.');
-
-        if ($coupon->usage_limit && $coupon->used_count >= $coupon->usage_limit)
-            return back()->with('error_coupon', 'Limite d\'utilisation atteinte.');
-
-        session(['coupon' => [
-            'code' => $coupon->code,
-            'discount_type' => $coupon->discount_type,
-            'discount_value' => $coupon->discount_value,
-        ]]);
-
-        return back()->with('success', 'Coupon appliqué avec succès !');
-    }
 }
