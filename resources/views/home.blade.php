@@ -77,8 +77,8 @@
             @if(!empty($produit->is_populaire))
               <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">Populaire</span>
             @endif
-            @if(!empty($produit->prix_promo) && ($produit->prix ?? 0) > 0)
-              @php $remise = 100 - round(($produit->prix_promo / $produit->prix)*100); @endphp
+            @if($produit->promo_price !== null && ($produit->prix ?? 0) > 0)
+              @php $remise = 100 - round(($produit->promo_price / $produit->prix)*100); @endphp
               <span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">-{{ $remise }}%</span>
             @endif
           </div>
@@ -93,9 +93,9 @@
           </a>
 
           <div class="mt-1">
-            @if(!empty($produit->prix_promo))
+            @if($produit->promo_price !== null)
               <div class="flex items-baseline gap-2">
-                <span class="text-pink-600 font-bold">{{ number_format($produit->prix_promo,2,',',' ') }} TND</span>
+                <span class="text-pink-600 font-bold">{{ number_format($produit->promo_price,2,',',' ') }} TND</span>
                 <span class="text-gray-400 line-through text-sm">{{ number_format($produit->prix,2,',',' ') }} TND</span>
               </div>
             @else
@@ -167,8 +167,8 @@
       @forelse(($promotions ?? collect()) as $produit)
         <div class="bg-white rounded-lg p-6 shadow hover:shadow-md transition relative">
           <div class="absolute left-3 top-3">
-            @if(!empty($produit->prix_promo) && ($produit->prix ?? 0) > 0)
-              @php $remise = 100 - round(($produit->prix_promo / $produit->prix) * 100); @endphp
+            @if($produit->promo_price !== null && ($produit->prix ?? 0) > 0)
+              @php $remise = 100 - round(($produit->promo_price / $produit->prix) * 100); @endphp
               <span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">-{{ $remise }}%</span>
             @endif
           </div>
@@ -183,9 +183,9 @@
           </a>
 
           <div class="mt-1">
-            @if(!empty($produit->prix_promo))
+            @if($produit->promo_price !== null)
               <div class="flex items-baseline gap-2">
-                <span class="text-pink-600 font-bold">{{ number_format($produit->prix_promo,2,',',' ') }} TND</span>
+                <span class="text-pink-600 font-bold">{{ number_format($produit->promo_price,2,',',' ') }} TND</span>
                 <span class="text-gray-400 line-through text-sm">{{ number_format($produit->prix,2,',',' ') }} TND</span>
               </div>
             @else

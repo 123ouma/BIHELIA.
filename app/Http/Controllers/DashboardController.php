@@ -21,7 +21,7 @@ class DashboardController extends Controller
         $totalOrders   = $orders->total(); // via paginator
         $totalSpent    = Order::where('user_id', $user->id)->sum('total'); // corrigé : utilise la colonne réelle
         $openOrders    = Order::where('user_id', $user->id)
-                            ->whereIn('status', ['en_attente','confirmee','expediee'])
+                            ->whereIn('status', ['pending','confirmed','shipped'])
                             ->count();
 
         return view('dashboard', compact('user','orders','totalOrders','totalSpent','openOrders'));
