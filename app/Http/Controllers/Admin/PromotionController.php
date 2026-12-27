@@ -47,10 +47,6 @@ class PromotionController extends Controller
             'scope', 'starts_at', 'ends_at', 'active',
         ]);
 
-        // 🔧 Si l’admin entre 0.2 pour 20%, on convertit
-        if ($fields['discount_type'] === 'percent' && $fields['discount_value'] > 0 && $fields['discount_value'] <= 1) {
-            $fields['discount_value'] = $fields['discount_value'] * 100;
-        }
 
         $promotion = Promotion::create($fields);
         $this->syncCibles($promotion, $request);
@@ -69,9 +65,6 @@ class PromotionController extends Controller
             'scope', 'starts_at', 'ends_at', 'active',
         ]);
 
-        if ($fields['discount_type'] === 'percent' && $fields['discount_value'] > 0 && $fields['discount_value'] <= 1) {
-            $fields['discount_value'] = $fields['discount_value'] * 100;
-        }
 
         $promotion->update($fields);
         $this->syncCibles($promotion, $request);
@@ -95,7 +88,9 @@ class PromotionController extends Controller
         $rules = [
             'nom'            => ['required', 'string', 'max:255'],
             'discount_type'  => ['required', 'in:percent,amount'],
-            'discount_value' => ['required', 'numeric', 'min:0.01'],
+            'discount_value' => ['required', 'numeric', 'min:0.01', 'max:999999.99', function ($attribute, $value, $fail) use ($request) {
+                if ($request->input('discount_type') === 'percent' && $value > 100) $fail('Remise maximale : 100 %.');
+            }],
             'scope'          => ['required', 'in:product,category,global'],
             'starts_at'      => ['nullable', 'date'],
             'ends_at'        => ['nullable', 'date', 'after_or_equal:starts_at'],

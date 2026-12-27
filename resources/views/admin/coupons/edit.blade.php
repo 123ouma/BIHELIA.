@@ -17,7 +17,7 @@
       <label class="block text-sm font-medium mb-1">Type de réduction</label>
       <select name="discount_type" class="w-full border rounded p-2" required>
         <option value="percent" {{ old('discount_type', $coupon->discount_type)=='percent'?'selected':'' }}>Pourcentage (%)</option>
-        <option value="fixed" {{ old('discount_type', $coupon->discount_type)=='fixed'?'selected':'' }}>Montant fixe (TND)</option>
+        <option value="amount" {{ old('discount_type', $coupon->discount_type)=='amount'?'selected':'' }}>Montant fixe (TND)</option>
       </select>
     </div>
 
