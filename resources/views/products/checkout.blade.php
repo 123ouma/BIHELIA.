@@ -101,9 +101,6 @@
       <div class="bg-white rounded-2xl shadow-sm border p-6">
         <h2 class="text-lg font-semibold text-purple-900 mb-4">Votre commande</h2>
 
-        @php
-          $totalProduits = 0;
-        @endphp
 
         <ul class="space-y-4">
           @foreach($produits as $p)
@@ -112,7 +109,6 @@
               if ($qte <= 0) continue;
               $unit = $p->final_price;
               $subtotal = $unit * $qte;
-              $totalProduits += $subtotal;
             @endphp
 
             <li class="flex items-center gap-3">
@@ -138,20 +134,7 @@
 
         <div class="my-5 border-t"></div>
 
-        @php
-          $totalAvantCoupon = $totalProduits;
-          // Application du coupon
-          if(session()->has('coupon')) {
-              $coupon = session('coupon');
-              if ($coupon['discount_type'] === 'percent') {
-                  $totalProduits -= ($totalProduits * $coupon['discount_value'] / 100);
-              } elseif ($coupon['discount_type'] === 'fixed') {
-                  $totalProduits -= $coupon['discount_value'];
-              }
-              $totalProduits = max($totalProduits, 0);
-          }
-          $totalFinal = $totalProduits + ($fraisLivraison ?? 0);
-        @endphp
+        @php $coupon = session('coupon'); @endphp
 
         <dl class="space-y-2 text-sm">
           <div class="flex justify-between">
@@ -184,7 +167,7 @@
         </dl>
 
         <p class="text-xs text-gray-500 mt-4">
-          En validant, vous acceptez nos conditions générales de vente.
+          Mode de paiement enregistré uniquement : aucun débit bancaire dans cette version de démonstration.
         </p>
       </div>
     </aside>
