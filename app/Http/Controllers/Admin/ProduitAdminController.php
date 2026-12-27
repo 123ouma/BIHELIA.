@@ -77,16 +77,17 @@ class ProduitAdminController extends Controller
             'type'         => ['nullable','string','max:100'],
             'type_id'      => ['nullable','exists:types,id'],
             'categorie_id' => ['nullable','exists:categories,id'],
-            'prix'         => ['required','numeric','min:0'],
-            'prix_promo'   => ['nullable','numeric','min:0'],
+            'prix'         => ['required','numeric','min:0','max:999999.99'],
+            'prix_promo'   => ['nullable','numeric','min:0','lte:prix'],
             'description'  => ['nullable','string'],
+            'stock'        => ['required','integer','min:0','max:1000000'],
             'ingredients'  => ['nullable','string'],
             'conseils'     => ['nullable','string'],
             'disponible'   => ['sometimes','boolean'],
             'is_populaire' => ['sometimes','boolean'],
             'is_nouveau'   => ['sometimes','boolean'],
             'is_promo'     => ['sometimes','boolean'],
-            'images'       => ['nullable'],
+            'images'       => ['nullable','array'],
             'images.*'     => ['image','max:4096'],
         ]);
 
@@ -101,6 +102,9 @@ class ProduitAdminController extends Controller
                 $data['type'] = $t->nom;
             }
         }
+
+        $data['description'] = $data['description'] ?? '';
+        $data['type'] = $data['type'] ?? 'Autre';
 
         // upload images
         if ($request->hasFile('images')) {
@@ -126,16 +130,17 @@ class ProduitAdminController extends Controller
             'type'         => ['nullable','string','max:100'],
             'type_id'      => ['nullable','exists:types,id'],
             'categorie_id' => ['nullable','exists:categories,id'],
-            'prix'         => ['required','numeric','min:0'],
-            'prix_promo'   => ['nullable','numeric','min:0'],
+            'prix'         => ['required','numeric','min:0','max:999999.99'],
+            'prix_promo'   => ['nullable','numeric','min:0','lte:prix'],
             'description'  => ['nullable','string'],
+            'stock'        => ['required','integer','min:0','max:1000000'],
             'ingredients'  => ['nullable','string'],
             'conseils'     => ['nullable','string'],
             'disponible'   => ['sometimes','boolean'],
             'is_populaire' => ['sometimes','boolean'],
             'is_nouveau'   => ['sometimes','boolean'],
             'is_promo'     => ['sometimes','boolean'],
-            'images'       => ['nullable'],
+            'images'       => ['nullable','array'],
             'images.*'     => ['image','max:4096'],
         ]);
 
@@ -148,6 +153,9 @@ class ProduitAdminController extends Controller
                 $data['type'] = $t->nom;
             }
         }
+
+        $data['description'] = $data['description'] ?? '';
+        $data['type'] = $data['type'] ?? 'Autre';
 
         // nouvelles images => remplacer l’ensemble
         if ($request->hasFile('images')) {

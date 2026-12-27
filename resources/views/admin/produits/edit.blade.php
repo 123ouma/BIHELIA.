@@ -173,7 +173,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
           <label class="block text-sm font-medium">Stock</label>
-          <input type="number" name="stock" value="{{ old('stock', $produit->stock) }}"
+          <input type="number" name="stock" min="0" required value="{{ old('stock', $produit->stock) }}"
                  class="mt-1 w-full rounded-xl border px-4 py-2.5">
         </div>
         <div>
