@@ -16,3 +16,21 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+.env.testing
+.env.ai
+__pycache__/
+.venv/
+# Laravel generated files
+/storage/framework/views/*.php
+/storage/framework/sessions/*
+/storage/framework/cache/data/*
+/storage/logs/*.log
+
+# Local backups
+*.bak
+*.log
+
+# Python generated files
+*.pyc
+.pytest_cache/
