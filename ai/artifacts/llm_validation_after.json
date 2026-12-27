@@ -1,0 +1,202 @@
+[
+  {
+    "question": "Quels produits ont un stock inférieur à 10 ?",
+    "expected_query": "low_stock",
+    "expected_rows": [
+      [
+        "Huile",
+        3
+      ],
+      [
+        "Savon",
+        8
+      ]
+    ],
+    "actual": {
+      "query_id": "low_stock",
+      "sql": "SELECT product_name, stock FROM bi_product_stock WHERE stock < 10 ORDER BY stock, product_name LIMIT 50",
+      "rows": [
+        [
+          "Huile",
+          3
+        ],
+        [
+          "Savon",
+          8
+        ]
+      ]
+    },
+    "syntactic_execution": true,
+    "semantic": true,
+    "exact": true
+  },
+  {
+    "question": "Quel est le stock de tous les produits ?",
+    "expected_query": "all_stock",
+    "expected_rows": [
+      [
+        "Eau",
+        45
+      ],
+      [
+        "Huile",
+        3
+      ],
+      [
+        "Savon",
+        8
+      ]
+    ],
+    "actual": {
+      "query_id": "all_stock",
+      "sql": "SELECT product_name, stock FROM bi_product_stock ORDER BY product_name LIMIT 50",
+      "rows": [
+        [
+          "Eau",
+          45
+        ],
+        [
+          "Huile",
+          3
+        ],
+        [
+          "Savon",
+          8
+        ]
+      ]
+    },
+    "syntactic_execution": true,
+    "semantic": true,
+    "exact": true
+  },
+  {
+    "question": "Quel est le chiffre d’affaires total ?",
+    "expected_query": "revenue",
+    "expected_rows": [
+      [
+        120
+      ]
+    ],
+    "actual": {
+      "query_id": "revenue",
+      "sql": "SELECT COALESCE(SUM(total), 0) AS revenue FROM bi_order_summary WHERE status IN ('confirmed', 'shipped', 'delivered') LIMIT 1",
+      "rows": [
+        [
+          120
+        ]
+      ]
+    },
+    "syntactic_execution": true,
+    "semantic": true,
+    "exact": true
+  },
+  {
+    "question": "Combien de commandes par statut ?",
+    "expected_query": "order_status",
+    "expected_rows": [
+      [
+        "cancelled",
+        1
+      ],
+      [
+        "confirmed",
+        1
+      ],
+      [
+        "delivered",
+        1
+      ],
+      [
+        "pending",
+        1
+      ]
+    ],
+    "actual": {
+      "query_id": "order_status",
+      "sql": "SELECT status, COUNT(*) AS orders FROM bi_order_summary GROUP BY status ORDER BY status LIMIT 20",
+      "rows": [
+        [
+          "cancelled",
+          1
+        ],
+        [
+          "confirmed",
+          1
+        ],
+        [
+          "delivered",
+          1
+        ],
+        [
+          "pending",
+          1
+        ]
+      ]
+    },
+    "syntactic_execution": true,
+    "semantic": true,
+    "exact": true
+  },
+  {
+    "question": "Quels sont les produits disponibles ?",
+    "expected_query": "catalogue",
+    "expected_rows": [
+      [
+        "Eau",
+        20
+      ],
+      [
+        "Huile",
+        15
+      ]
+    ],
+    "actual": {
+      "query_id": "catalogue",
+      "sql": "SELECT product_name, price FROM bi_product_stock WHERE available = 1 AND stock > 0 ORDER BY product_name LIMIT 50",
+      "rows": [
+        [
+          "Eau",
+          20
+        ],
+        [
+          "Huile",
+          15
+        ]
+      ]
+    },
+    "syntactic_execution": true,
+    "semantic": true,
+    "exact": true
+  },
+  {
+    "question": "Quels sont les 5 produits les plus vendus ce mois-ci ?",
+    "expected_query": "top_sales",
+    "expected_rows": [
+      [
+        "Huile",
+        5
+      ],
+      [
+        "Eau",
+        3
+      ]
+    ],
+    "actual": {
+      "query_id": "top_sales",
+      "sql": "SELECT product_name, SUM(quantity) AS units FROM bi_sales_monthly WHERE sale_month = CAST(DATE_FORMAT(CURRENT_DATE, '%Y-%m-01') AS DATE) GROUP BY product_name ORDER BY units DESC, product_name LIMIT 5",
+      "rows": [
+        [
+          "Huile",
+          5
+        ],
+        [
+          "Eau",
+          3
+        ]
+      ]
+    },
+    "syntactic_execution": true,
+    "semantic": true,
+    "exact": true
+  }
+]

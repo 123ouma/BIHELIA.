@@ -1,0 +1,105 @@
+[
+  {
+    "question": "Quels produits ont un stock inférieur à 10 ?",
+    "expected_query": "low_stock",
+    "expected_rows": [
+      [
+        "Huile",
+        3
+      ],
+      [
+        "Savon",
+        8
+      ]
+    ],
+    "error": "ValueError",
+    "status": "NOT_VALIDATED"
+  },
+  {
+    "question": "Quel est le stock de tous les produits ?",
+    "expected_query": "all_stock",
+    "expected_rows": [
+      [
+        "Eau",
+        45
+      ],
+      [
+        "Huile",
+        3
+      ],
+      [
+        "Savon",
+        8
+      ]
+    ],
+    "error": "ValueError",
+    "status": "NOT_VALIDATED"
+  },
+  {
+    "question": "Quel est le chiffre d’affaires total ?",
+    "expected_query": "revenue",
+    "expected_rows": [
+      [
+        120
+      ]
+    ],
+    "error": "ValueError",
+    "status": "NOT_VALIDATED"
+  },
+  {
+    "question": "Combien de commandes par statut ?",
+    "expected_query": "order_status",
+    "expected_rows": [
+      [
+        "cancelled",
+        1
+      ],
+      [
+        "confirmed",
+        1
+      ],
+      [
+        "delivered",
+        1
+      ],
+      [
+        "pending",
+        1
+      ]
+    ],
+    "error": "ValueError",
+    "status": "NOT_VALIDATED"
+  },
+  {
+    "question": "Quels sont les produits disponibles ?",
+    "expected_query": "catalogue",
+    "expected_rows": [
+      [
+        "Eau",
+        20
+      ],
+      [
+        "Huile",
+        15
+      ]
+    ],
+    "error": "ValueError",
+    "status": "NOT_VALIDATED"
+  },
+  {
+    "question": "Quels sont les 5 produits les plus vendus ce mois-ci ?",
+    "expected_query": "top_sales",
+    "expected_rows": [
+      [
+        "Huile",
+        5
+      ],
+      [
+        "Eau",
+        3
+      ]
+    ],
+    "error": "ValueError",
+    "status": "NOT_VALIDATED"
+  }
+]
