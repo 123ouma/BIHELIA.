@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\PromotionController;
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\TypeProduitController;
+use App\Http\Controllers\Admin\IntelligenceController;
 use App\Http\Controllers\HomeController;
 
 /*
@@ -77,9 +78,13 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(
     // Dashboard
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
+    Route::get('/intelligence', [IntelligenceController::class, 'index'])->name('intelligence.index');
+    Route::post('/intelligence/stock', [IntelligenceController::class, 'stock'])->middleware('throttle:10,1')->name('intelligence.stock');
+    Route::post('/intelligence/sql', [IntelligenceController::class, 'sql'])->middleware('throttle:10,1')->name('intelligence.sql');
+
     // CRUD Produits, Catégories, Types
     Route::resource('produits', ProduitAdminController::class);
-    Route::resource('categories', CategorieController::class);
+    Route::resource('categories', CategorieController::class)->except(['show'])->parameters(['categories' => 'categorie']);
     Route::resource('types', TypeProduitController::class);
 
     // Commandes
@@ -99,14 +104,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-
-// 📧 Test envoi mail (Mailtrap)
-Route::get('/test-mail', function () {
-    Mail::raw('Ceci est un test d\'envoi email via Mailtrap.', function ($message) {
-        $message->to('test@example.com')->subject('Test Mailtrap Laravel');
-    });
-    return 'Email envoyé avec succès !';
-})->name('test.mail');
 
 // 🧩 Auth routes (Breeze)
 require __DIR__ . '/auth.php';
