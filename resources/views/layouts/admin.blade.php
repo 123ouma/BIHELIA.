@@ -30,6 +30,7 @@
       </nav>
 
       <div class="flex items-center gap-3">
+        <a href="{{ route('admin.intelligence.index') }}" class="text-sm font-semibold text-purple-700">Intelligence IA</a>
         <a href="{{ route('home') }}" class="text-sm text-gray-600 hover:text-gray-900">↩ Site</a>
         @auth
           <span class="text-sm text-gray-500 hidden sm:inline">{{ auth()->user()->name }}</span>

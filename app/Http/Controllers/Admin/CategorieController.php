@@ -25,7 +25,7 @@ class CategorieController extends Controller
     {
         $data = $request->validate([
             'nom'         => ['required','string','max:120','unique:categories,nom'],
-           
+            'description' => ['nullable','string'],
         ]);
         $data['slug'] = Str::slug($data['nom']);
 
@@ -33,31 +33,31 @@ class CategorieController extends Controller
         return redirect()->route('admin.categories.index')->with('success','Catégorie créée.');
     }
 
-    public function edit(Categorie $category) // (paramètre = {category})
+    public function edit(Categorie $categorie)
     {
-        return view('admin.categories.edit', ['categorie' => $category]);
+        return view('admin.categories.edit', ['categorie' => $categorie]);
     }
 
-    public function update(Request $request, Categorie $category)
+    public function update(Request $request, Categorie $categorie)
     {
         $data = $request->validate([
-            'nom'         => ['required','string','max:120','unique:categories,nom,'.$category->id],
+            'nom'         => ['required','string','max:120','unique:categories,nom,'.$categorie->id],
             'description' => ['nullable','string'],
         ]);
         $data['slug'] = Str::slug($data['nom']);
 
-        $category->update($data);
+        $categorie->update($data);
         return redirect()->route('admin.categories.index')->with('success','Catégorie mise à jour.');
     }
 
-    public function destroy(Categorie $category)
+    public function destroy(Categorie $categorie)
     {
         // optionnel: empêcher suppression si produits liés
-        if ($category->produits()->exists()) {
+        if ($categorie->produits()->exists()) {
             return back()->with('error','Catégorie utilisée par des produits.');
         }
 
-        $category->delete();
+        $categorie->delete();
         return back()->with('success','Catégorie supprimée.');
     }
 }
