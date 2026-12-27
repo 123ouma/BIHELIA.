@@ -1,0 +1,149 @@
+﻿Issue ID,Parent,Issue Type,Summary,Description,Priority,Story Points,Labels,Sprint prévu,Project Name
+1,,Epic,E01 — Authentification et profil,Permettre un accès sécurisé et la gestion du compte.,,,,,
+2,,Epic,E02 — Catalogue de produits,Permettre la découverte et la recherche des produits disponibles.,,,,,
+3,,Epic,"E03 — Panier, coupons et commandes","Valider le parcours d’achat, les réductions et la commande.",,,,,
+4,,Epic,E04 — Administration commerciale,"Maintenir le catalogue, les commandes et les offres commerciales.",,,,,
+5,1,Story,US01 — Créer un compte,"En tant que visiteur, je veux créer un compte afin de pouvoir effectuer mes achats.
+
+Critères d’acceptation
+Given : Un visiteur non inscrit dispose d’une adresse e-mail valide.
+When : Il renseigne les champs requis et confirme son mot de passe.
+Then : Le compte est créé et le visiteur est authentifié.
+Critère négatif ou limite : Une adresse e-mail déjà utilisée est refusée.
+
+Justification de la priorité : Indispensable au passage de commande.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 1
+Source : https://github.com/123ouma/BIHELIA.",High,3,sprint-1,Sprint 1,BIHELIA
+6,1,Story,US02 — Se connecter et se déconnecter,"En tant qu’utilisateur, je veux accéder à mon espace personnel de manière sécurisée.
+
+Critères d’acceptation
+Given : Un utilisateur possède un compte valide.
+When : Il saisit ses identifiants corrects.
+Then : Il accède à l’espace correspondant à son rôle.
+Critère négatif ou limite : Un mot de passe incorrect ne permet pas la connexion. Après déconnexion, l’espace protégé est inaccessible.
+
+Justification de la priorité : Garantit la sécurité des accès.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 1
+Source : https://github.com/123ouma/BIHELIA.",High,3,sprint-1,Sprint 1,BIHELIA
+7,1,Story,US03 — Modifier son profil,"En tant que client, je veux mettre à jour mes informations personnelles afin de les maintenir exactes.
+
+Critères d’acceptation
+Given : Le client est connecté et autorisé à accéder à son profil.
+When : Il modifie son nom avec une valeur valide.
+Then : Les modifications sont enregistrées et affichées.
+Critère négatif ou limite : Une adresse e-mail invalide est rejetée.
+
+Justification de la priorité : Améliore la gestion du compte.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 1
+Source : https://github.com/123ouma/BIHELIA.",Medium,2,sprint-1,Sprint 1,BIHELIA
+8,2,Story,US04 — Consulter le catalogue,"En tant que visiteur, je veux consulter les produits disponibles afin de découvrir les articles proposés.
+
+Critères d’acceptation
+Given : Des produits disponibles et indisponibles existent.
+When : Le visiteur ouvre le catalogue.
+Then : Seuls les produits disponibles sont affichés, avec pagination.
+Critère négatif ou limite : Les produits indisponibles ne doivent pas apparaître.
+
+Justification de la priorité : Fonction essentielle du commerce électronique.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 1
+Source : https://github.com/123ouma/BIHELIA.",High,2,sprint-1,Sprint 1,BIHELIA
+9,2,Story,US05 — Consulter une fiche produit,"En tant que visiteur, je veux consulter les détails d’un produit afin de prendre une décision d’achat.
+
+Critères d’acceptation
+Given : Un produit disponible existe.
+When : Le visiteur ouvre sa fiche.
+Then : Les informations du produit sont accessibles.
+Critère négatif ou limite : Un identifiant inexistant retourne une erreur 404.
+
+Justification de la priorité : Permet un choix d’achat éclairé.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 1
+Source : https://github.com/123ouma/BIHELIA.",High,2,sprint-1,Sprint 1,BIHELIA
+10,2,Story,US06 — Rechercher et filtrer les produits,"En tant que visiteur, je veux rechercher et filtrer les produits afin de trouver rapidement un article.
+
+Critères d’acceptation
+Given : Le catalogue contient plusieurs produits et catégories.
+When : Le visiteur recherche un nom ou sélectionne une catégorie.
+Then : Seuls les produits correspondants apparaissent.
+Critère négatif ou limite : Une recherche sans correspondance retourne une liste vide.
+
+Justification de la priorité : Facilite la navigation.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 1
+Source : https://github.com/123ouma/BIHELIA.",Medium,3,sprint-1,Sprint 1,BIHELIA
+11,3,Story,US07 — Gérer son panier,"En tant qu’acheteur, je veux ajouter, modifier et supprimer les articles de mon panier afin de préparer ma commande.
+
+Critères d’acceptation
+Given : Un produit disponible coûte 20 TND sans promotion.
+When : L’acheteur l’ajoute et fixe sa quantité à 2.
+Then : Le panier contient deux unités pour 40 TND hors livraison.
+Critère négatif ou limite : Une quantité de 0 est ramenée à 1 selon la règle existante.
+
+Justification de la priorité : Étape centrale du processus d’achat.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 2
+Source : https://github.com/123ouma/BIHELIA.",High,5,sprint-2,Sprint 2,BIHELIA
+12,3,Story,US08 — Appliquer un coupon,"En tant qu’acheteur, je veux appliquer un code promotionnel valide afin de bénéficier d’une réduction.
+
+Critères d’acceptation
+Given : Un panier de 100 TND et un coupon actif de 10 % existent.
+When : L’acheteur applique le coupon.
+Then : Le total des produits devient 90 TND.
+Critère négatif ou limite : Un coupon expiré, invalide ou épuisé doit être refusé.
+
+Justification de la priorité : Garantit la fiabilité du calcul des réductions.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 2
+Source : https://github.com/123ouma/BIHELIA.",High,3,sprint-2,Sprint 2,BIHELIA
+13,3,Story,US09 — Passer une commande,"En tant que client connecté, je veux confirmer ma commande afin d’enregistrer mon achat.
+
+Critères d’acceptation
+Given : Un client autorisé possède un panier non vide.
+When : Il renseigne ses coordonnées et choisit un mode de paiement autorisé.
+Then : La commande et ses lignes sont enregistrées au statut pending, puis le panier est vidé.
+Critère négatif ou limite : Un panier vide ou des coordonnées invalides ne doivent pas créer de commande.
+
+Justification de la priorité : Fonction métier principale.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 2
+Source : https://github.com/123ouma/BIHELIA.",High,5,sprint-2,Sprint 2,BIHELIA
+14,4,Story,US10 — Gérer les produits,"En tant qu’administrateur, je veux créer, modifier et supprimer des produits afin de maintenir le catalogue à jour.
+
+Critères d’acceptation
+Given : Un administrateur est authentifié.
+When : Il soumet un nouveau produit avec un nom et un prix valides.
+Then : Le produit est enregistré et apparaît dans l’administration.
+Critère négatif ou limite : Un prix négatif doit être refusé.
+
+Justification de la priorité : Condition nécessaire à la gestion du catalogue.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 1
+Source : https://github.com/123ouma/BIHELIA.",High,5,sprint-1,Sprint 1,BIHELIA
+15,4,Story,US11 — Gérer les statuts des commandes,"En tant qu’administrateur, je veux consulter les commandes et modifier leur statut afin de suivre leur traitement.
+
+Critères d’acceptation
+Given : Une commande possède le statut pending.
+When : L’administrateur sélectionne confirmed.
+Then : Le nouveau statut est enregistré.
+Critère négatif ou limite : Un statut non autorisé est rejeté.
+
+Justification de la priorité : Assure le suivi du traitement des commandes.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 2
+Source : https://github.com/123ouma/BIHELIA.",High,3,sprint-2,Sprint 2,BIHELIA
+16,4,Story,US12 — Gérer les promotions et coupons,"En tant qu’administrateur, je veux configurer des promotions et coupons afin de dynamiser les ventes.
+
+Critères d’acceptation
+Given : Un administrateur est connecté.
+When : Il crée une promotion active de 20 % avec une cible valide.
+Then : La promotion est enregistrée et le prix final du produit ciblé est recalculé.
+Critère négatif ou limite : Un code coupon déjà existant doit être refusé.
+
+Justification de la priorité : Soutient la stratégie commerciale.
+Definition of Done : Critères vérifiés ; tests Xray associés exécutés avec succès ; modifications éventuelles tracées dans Git avec la clé Jira ; preuves disponibles ; validation par l’équipe.
+Sprint prévu : 2
+Source : https://github.com/123ouma/BIHELIA.",Medium,5,sprint-2,Sprint 2,BIHELIA
